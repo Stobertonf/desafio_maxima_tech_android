@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/usersFragment">
+
+    <fragment
+        android:id="@+id/usersFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.users.UsersFragment"
+        android:label="Usuários" />
+
+    <fragment
+        android:id="@+id/ordersHistoryFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.orders.OrdersHistoryFragment"
+        android:label="Histórico de Pedidos" />
+</navigation>
