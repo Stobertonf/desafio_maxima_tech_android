@@ -1,6 +1,6 @@
 # desafio_maxima_tech_android
 
-👋👋 Olá, sejam bem-vindos.
+👋 Olá, sejam bem-vindos.
 
 ## Agradecimento
 
