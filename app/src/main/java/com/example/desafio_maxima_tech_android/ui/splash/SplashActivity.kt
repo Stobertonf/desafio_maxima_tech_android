@@ -6,7 +6,8 @@ import android.os.Handler
 import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
 import com.example.desafio_maxima_tech_android.R
-import com.example.desafio_maxima_tech_android.ui.MainActivity
+import com.example.desafio_maxima_tech_android.MainActivity
+
 
 class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
