@@ -1,5 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    
+    <color name="white">#FFFFFF</color>
+    <color name="bg_light">#FFFFFF</color>
+    <color name="toolbar_blue">#186096</color>
+    <color name="status_blue">#00386C</color>
+    <color name="cards_bg">#F1F1F1</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="bottom_nav">#186096</color>
+    <color name="bottom_inactive">#95B6CF</color>
+
+    
+    <color name="text_black">#000000</color>
+    <color name="label_gray">#95989A</color>
+    <color name="razao_social">#606060</color>
+    <color name="btn_phone">#186096</color>
+    <color name="btn_email">#C1392B</color>
+    <color name="btn_status">#638735</color>
+
+    
+    <color name="st_em_processamento">#95989A</color>
+    <color name="st_recusado">#FF9900</color>
+    <color name="st_pendente">#606060</color>
+    <color name="st_bloqueado">#3557AA</color>
+    <color name="st_liberado">#186096</color>
+    <color name="st_montado">#7FAA33</color>
+    <color name="st_faturado">#64863B</color>
+    <color name="st_cancelado">#E40613</color>
+    <color name="st_orcamento">#2D3E4E</color>
+
+   
+    <color name="crit_aguardando">#757575</color>
+    <color name="crit_sucesso">#64863B</color>
+    <color name="crit_falha_parcial">#FF9900</color>
+    <color name="crit_falha_total">#E40613</color>
+
+    
+    <color name="leg_corte">#FF9900</color>
+    <color name="leg_falta">#BF595F</color>
+    <color name="leg_cancelado">#E40613</color>
+    <color name="leg_devolucao">#186096</color>
+    <color name="leg_telemarketing">#64863B</color>
+
+    
+    <color name="splash_start">#186096</color>
+    <color name="splash_end">#053F6A</color>
 </resources>

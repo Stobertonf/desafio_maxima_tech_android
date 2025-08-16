@@ -1,9 +1,22 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.Desafio_maxima_tech_android" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+    <style name="Theme.Desafio_maxima_tech_android" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    
+        <item name="colorPrimary">@color/toolbar_blue</item>
+        <item name="colorPrimaryContainer">@color/toolbar_blue</item>
+        <item name="colorSecondary">@color/bottom_nav</item>
+
+        
+        <item name="android:statusBarColor">@color/status_blue</item>
+        <item name="android:navigationBarColor">@color/bottom_nav</item>
+        <item name="android:windowBackground">@color/bg_light</item>
     </style>
 
-    <style name="Theme.Desafio_maxima_tech_android" parent="Base.Theme.Desafio_maxima_tech_android" />
+   
+    <style name="Theme.Desafio_maxima_tech_android.Splash" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowBackground">@drawable/splash_gradient</item>
+    </style>
+
 </resources>
