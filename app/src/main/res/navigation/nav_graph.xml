@@ -7,10 +7,26 @@
     <fragment
         android:id="@+id/usersFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.users.UsersFragment"
-        android:label="Usuários" />
+        android:label="Usuários">
+        <action
+            android:id="@+id/action_usersFragment_to_customerDetailFragment"
+            app:destination="@id/customerDetailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/ordersHistoryFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.orders.OrdersHistoryFragment"
         android:label="Histórico de Pedidos" />
+
+    <fragment
+        android:id="@+id/customerDetailFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.detail.CustomerDetailFragment"
+        android:label="Cliente">
+        <argument
+            android:name="customerId"
+            app:argType="string" />
+        <argument
+            android:name="customerName"
+            app:argType="string" />
+    </fragment>
 </navigation>
