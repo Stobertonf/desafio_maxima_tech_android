@@ -1,7 +1,16 @@
+package com.example.desafio_maxima_tech_android.ui.home
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.*
+import com.example.desafio_maxima_tech_android.domain.model.Cliente
+import com.example.desafio_maxima_tech_android.domain.repository.ClientesRepository
+import com.example.desafio_maxima_tech_android.domain.repository.Resource
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
 
 data class HomeState(
     val isLoading: Boolean = true,
@@ -19,7 +28,7 @@ class HomeViewModel(
 
     init {
         observeClientes()
-        // opcional: forçar refresh no primeiro load se online
+        // opcional: forçar refresh no primeiro load
         viewModelScope.launch {
             runCatching { clientesRepository.refreshClientes() }
         }
@@ -27,7 +36,7 @@ class HomeViewModel(
 
     private fun observeClientes() {
         viewModelScope.launch {
-            clientesRepository.observeClientes().collect { res ->
+            clientesRepository.observeClientes().collect { res: Resource<List<Cliente>> ->
                 when (res) {
                     is Resource.Loading -> _state.update { it.copy(isLoading = true, error = null) }
                     is Resource.Success -> _state.update {

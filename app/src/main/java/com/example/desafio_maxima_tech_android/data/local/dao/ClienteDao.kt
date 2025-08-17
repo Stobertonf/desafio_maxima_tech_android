@@ -1,8 +1,15 @@
-import androidx.room.*
+package com.example.desafio_maxima_tech_android.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import com.example.desafio_maxima_tech_android.data.local.entity.ClienteEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ClienteDao {
+
     @Query("SELECT * FROM clientes ORDER BY nome")
     fun observeAll(): Flow<List<ClienteEntity>>
 

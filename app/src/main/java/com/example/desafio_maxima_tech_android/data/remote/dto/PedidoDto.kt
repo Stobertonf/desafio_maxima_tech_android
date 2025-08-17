@@ -1,3 +1,7 @@
+package com.example.desafio_maxima_tech_android.data.remote.dto
+
+import com.example.desafio_maxima_tech_android.domain.model.Pedido
+
 data class PedidoDto(
     val id: Long,
     val numeroRca: String,
@@ -5,8 +9,5 @@ data class PedidoDto(
     val valorTotal: Double,
     val data: String
 ) {
-    fun toDomain() = Pedido(id, numeroRca, clienteId, valorTotal, data)
+    fun toDomain(): Pedido = Pedido(id, numeroRca, clienteId, valorTotal, data)
 }
-kotlin
-Copy
-Edit

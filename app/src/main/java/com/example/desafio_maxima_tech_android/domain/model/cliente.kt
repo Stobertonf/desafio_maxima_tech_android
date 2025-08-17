@@ -1,8 +1,8 @@
-data class ClienteDto(
+package com.example.desafio_maxima_tech_android.domain.model
+
+data class Cliente(
     val id: Long,
     val nome: String,
     val documento: String?,
     val status: String?
-) {
-    fun toDomain() = Cliente(id, nome, documento, status)
-}
+)

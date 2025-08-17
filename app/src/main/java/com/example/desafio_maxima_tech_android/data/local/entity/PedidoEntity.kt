@@ -1,3 +1,11 @@
+package com.example.desafio_maxima_tech_android.data.local.entity
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+import com.example.desafio_maxima_tech_android.domain.model.Pedido
+
 @Entity(
     tableName = "pedidos",
     indices = [Index("clienteId")],
@@ -16,8 +24,14 @@ data class PedidoEntity(
     val data: String
 ) {
     fun toDomain() = Pedido(id, numeroRca, clienteId, valorTotal, data)
+
     companion object {
-        fun fromDomain(d: Pedido) =
-            PedidoEntity(d.id, d.numeroRca, d.clienteId, d.valorTotal, d.data)
+        fun fromDomain(d: Pedido) = PedidoEntity(
+            id = d.id,
+            numeroRca = d.numeroRca,
+            clienteId = d.clienteId,
+            valorTotal = d.valorTotal,
+            data = d.data
+        )
     }
 }

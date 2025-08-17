@@ -1,5 +1,8 @@
+package com.example.desafio_maxima_tech_android.data.local.entity
 
-import androidx.room.
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import com.example.desafio_maxima_tech_android.domain.  model.Cliente
 
 @Entity(tableName = "clientes")
 data class ClienteEntity(
@@ -9,10 +12,13 @@ data class ClienteEntity(
     val status: String?
 ) {
     fun toDomain() = Cliente(id, nome, documento, status)
+
     companion object {
-        fun fromDomain(d: Cliente) = ClienteEntity(d.id, d.nome, d.documento, d.status)
+        fun fromDomain(d: Cliente) = ClienteEntity(
+            id = d.id,
+            nome = d.nome,
+            documento = d.documento,
+            status = d.status
+        )
     }
 }
-
-
-

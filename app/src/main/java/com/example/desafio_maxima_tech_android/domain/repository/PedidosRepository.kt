@@ -1,3 +1,6 @@
+package com.example.desafio_maxima_tech_android.domain.repository
+
+import com.example.desafio_maxima_tech_android.domain.model.Pedido
 import kotlinx.coroutines.flow.Flow
 
 interface PedidosRepository {
