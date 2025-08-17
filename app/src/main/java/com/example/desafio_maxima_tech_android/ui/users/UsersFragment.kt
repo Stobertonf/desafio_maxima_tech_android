@@ -20,18 +20,21 @@ class UsersFragment : Fragment(R.layout.fragment_users) {
         val b = FragmentUsersBinding.bind(view).also { binding = it }
 
         adapter = CustomerAdapter { customer ->
-            val action = UsersFragmentDirections
-                .actionUsersFragmentToCustomerDetailFragment(
-                    customerId = customer.id,
-                    customerName = customer.name
-                )
-            findNavController().navigate(action)
+            val idLong = customer.id.toLongOrNull()
+            if (idLong != null) {
+                val action = UsersFragmentDirections
+                    .actionUsersToCustomerDetail(
+                        customerId = idLong,
+                        customerName = customer.name
+                    )
+                findNavController().navigate(action)
+            } else {
+                // opcional: tratar ID inválido (Toast/Snackbar)
+            }
         }
 
         b.rvCustomers.layoutManager = LinearLayoutManager(requireContext())
         b.rvCustomers.adapter = adapter
-
-        
         val items = listOf(
             Customer("40795", "A E D REMEDIOS E PERFUMARIA - EIRLI", "CNPJ 10.766.206/0002-61"),
             Customer("848246", "A F DA SILVA TUCUMA", "CPF 421.800.637-00")

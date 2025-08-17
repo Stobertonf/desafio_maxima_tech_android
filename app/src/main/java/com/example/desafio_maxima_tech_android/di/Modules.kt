@@ -2,12 +2,12 @@ package com.example.desafio_maxima_tech_android.di
 
 import androidx.room.Room
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import org.koin.dsl.module
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.android.ext.koin.androidContext
-
 import com.example.desafio_maxima_tech_android.data.local.AppDatabase
 import com.example.desafio_maxima_tech_android.data.remote.api.ClientesApi
 import com.example.desafio_maxima_tech_android.data.remote.api.PedidosApi
@@ -16,16 +16,18 @@ import com.example.desafio_maxima_tech_android.data.repository.PedidosRepository
 import com.example.desafio_maxima_tech_android.domain.repository.ClientesRepository
 import com.example.desafio_maxima_tech_android.domain.repository.PedidosRepository
 import com.example.desafio_maxima_tech_android.ui.home.HomeViewModel
+import com.example.desafio_maxima_tech_android.ui.detail.CustomerDetailViewModel
 
 val networkModule = module {
     single {
+        val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
         OkHttpClient.Builder()
-            // .addInterceptor(logging) // se quiser logging
+            .addInterceptor(logging)
             .build()
     }
     single {
         Retrofit.Builder()
-            .baseUrl("https://SEU_ENDPOINT_AQUI/") // TODO: troque pelo endpoint real
+            .baseUrl("https://private-anon-43e1d42095-maximatech.apiary-mock.com/")
             .client(get())
             .addConverterFactory(MoshiConverterFactory.create())
             .build()
@@ -36,11 +38,7 @@ val networkModule = module {
 
 val dbModule = module {
     single {
-        Room.databaseBuilder(
-            androidContext(),                 // << usa o contexto do Android provido pelo Koin
-            AppDatabase::class.java,
-            "desafio.db"
-        )
+        Room.databaseBuilder(androidContext(), AppDatabase::class.java, "desafio.db")
             .fallbackToDestructiveMigration()
             .build()
     }
@@ -55,4 +53,5 @@ val repoModule = module {
 
 val viewModelModule = module {
     viewModel { HomeViewModel(get()) }
+    viewModel { (customerId: Long) -> CustomerDetailViewModel(get(), get(), customerId) }
 }

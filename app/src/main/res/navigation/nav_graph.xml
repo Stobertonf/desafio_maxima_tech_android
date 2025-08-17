@@ -1,32 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
     app:startDestination="@id/usersFragment">
 
     <fragment
         android:id="@+id/usersFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.users.UsersFragment"
-        android:label="Usuários">
+        android:label="Usuários"
+        tools:layout="@layout/fragment_users">
         <action
-            android:id="@+id/action_usersFragment_to_customerDetailFragment"
+            android:id="@+id/action_users_to_customerDetail"
             app:destination="@id/customerDetailFragment" />
     </fragment>
 
     <fragment
-        android:id="@+id/ordersHistoryFragment"
-        android:name="com.example.desafio_maxima_tech_android.ui.orders.OrdersHistoryFragment"
-        android:label="Histórico de Pedidos" />
+        android:id="@+id/homeFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_home_to_customerDetail"
+            app:destination="@id/customerDetailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/customerDetailFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.detail.CustomerDetailFragment"
-        android:label="Cliente">
+        android:label="Detalhe do Cliente"
+        tools:layout="@layout/fragment_customer_detail">
         <argument
             android:name="customerId"
-            app:argType="string" />
+            app:argType="long" />
         <argument
             android:name="customerName"
-            app:argType="string" />
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 </navigation>

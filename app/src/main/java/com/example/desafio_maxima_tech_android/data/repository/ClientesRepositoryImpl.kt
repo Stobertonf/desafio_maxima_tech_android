@@ -16,32 +16,35 @@ class ClientesRepositoryImpl(
 ) : ClientesRepository {
 
     override fun observeClientes(): Flow<Resource<List<Cliente>>> =
-        networkBoundResource<List<Cliente>>(
+        networkBoundResource(
             query = {
                 clienteDao.observeAll()
-                    .map { list -> list.map { entity -> entity.toDomain() } }
+                    .map { list -> list.map { it.toDomain() } }
             },
             fetch = {
-                api.getClientes().map { dto -> dto.toDomain() }
+              
+                api.getClientesAndroid().map { it.toDomain() }
             },
             saveFetchResult = { list ->
-                val entities = list.map { ClienteEntity.fromDomain(it) }
-                clienteDao.upsertAll(entities)
+                clienteDao.upsertAll(list.map { ClienteEntity.fromDomain(it) })
             }
         )
 
     override fun observeCliente(id: Long): Flow<Resource<Cliente?>> =
-        networkBoundResource<Cliente?>(
+        networkBoundResource(
             query = { clienteDao.observeById(id).map { it?.toDomain() } },
-            fetch = { api.getCliente(id).toDomain() },
+            fetch = {
+               
+                val all = api.getClientesAndroid().map { it.toDomain() }
+                all.firstOrNull { it.id == id }
+            },
             saveFetchResult = { item ->
-
                 item?.let { clienteDao.upsert(ClienteEntity.fromDomain(it)) }
             }
         )
 
     override suspend fun refreshClientes() {
-        val remote = api.getClientes().map { it.toDomain() }
+        val remote = api.getClientesAndroid().map { it.toDomain() }
         clienteDao.upsertAll(remote.map { ClienteEntity.fromDomain(it) })
     }
 }

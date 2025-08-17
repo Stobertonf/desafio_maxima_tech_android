@@ -16,35 +16,46 @@ class PedidosRepositoryImpl(
 ) : PedidosRepository {
 
     override fun observePedidosDoCliente(clienteId: Long): Flow<Resource<List<Pedido>>> =
-        networkBoundResource<List<Pedido>>(
+        networkBoundResource(
             query = {
-                pedidoDao.observeByCliente(clienteId)
-                    .map { list -> list.map { e -> e.toDomain() } }
+                pedidoDao.observeByCliente(clienteId).map { list -> list.map { it.toDomain() } }
             },
             fetch = {
-                api.getPedidos(clienteId).map { it.toDomain() }
+              
+                api.getPedidosAndroid()
+                    .map { it.toDomain() }
+                    .filter { it.clienteId == clienteId }
             },
             saveFetchResult = { list ->
-                if (list.isNotEmpty()) pedidoDao.clearForCliente(list.first().clienteId)
+                if (list.isNotEmpty()) pedidoDao.clearForCliente(clienteId)
                 pedidoDao.upsertAll(list.map { PedidoEntity.fromDomain(it) })
             }
         )
 
     override fun observePedidoPorNumero(rca: String): Flow<Resource<Pedido?>> =
-        networkBoundResource<Pedido?>(
+        networkBoundResource(
             query = { pedidoDao.observeByRca(rca).map { it?.toDomain() } },
-            fetch = { api.getPedidoPorNumero(rca)?.toDomain() },
-            saveFetchResult = { d -> if (d != null) pedidoDao.upsert(PedidoEntity.fromDomain(d)) }
+            fetch = {
+                api.getPedidosAndroid()
+                    .map { it.toDomain() }
+                    .firstOrNull { it.numeroRca == rca }
+            },
+            saveFetchResult = { d -> d?.let { pedidoDao.upsert(PedidoEntity.fromDomain(it)) } }
         )
 
     override suspend fun refreshPedidosDoCliente(clienteId: Long) {
-        val remote = api.getPedidos(clienteId).map { it.toDomain() }
+        val remote = api.getPedidosAndroid()
+            .map { it.toDomain() }
+            .filter { it.clienteId == clienteId }
+
         if (remote.isNotEmpty()) pedidoDao.clearForCliente(clienteId)
         pedidoDao.upsertAll(remote.map { PedidoEntity.fromDomain(it) })
     }
 
     override suspend fun refreshPedidoPorNumero(rca: String) {
-        api.getPedidoPorNumero(rca)?.toDomain()
-            ?.let { pedidoDao.upsert(PedidoEntity.fromDomain(it)) }
+        val d = api.getPedidosAndroid()
+            .map { it.toDomain() }
+            .firstOrNull { it.numeroRca == rca }
+        if (d != null) pedidoDao.upsert(PedidoEntity.fromDomain(d))
     }
 }

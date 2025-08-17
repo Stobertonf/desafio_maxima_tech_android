@@ -8,5 +8,5 @@ data class ClienteDto(
     val documento: String?,
     val status: String?
 ) {
-    fun toDomain(): Cliente = Cliente(id, nome, documento, status)
+    fun toDomain() = Cliente(id, nome, documento, status)
 }

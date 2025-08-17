@@ -9,5 +9,5 @@ data class PedidoDto(
     val valorTotal: Double,
     val data: String
 ) {
-    fun toDomain(): Pedido = Pedido(id, numeroRca, clienteId, valorTotal, data)
+    fun toDomain() = Pedido(id, numeroRca, clienteId, valorTotal, data)
 }
