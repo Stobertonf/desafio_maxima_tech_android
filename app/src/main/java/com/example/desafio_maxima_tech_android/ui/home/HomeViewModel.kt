@@ -9,8 +9,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.flow.collect
 
 data class HomeState(
     val isLoading: Boolean = true,
@@ -35,12 +38,28 @@ class HomeViewModel(
     }
 
     private fun observeClientes() {
-        viewModelScope.launch {
-            clientesRepository.observeClientes().collect { res: Resource<List<Cliente>> ->
+        clientesRepository.observeClientes()
+            .onStart { _state.update { it.copy(isLoading = true, error = null) } }
+            .catch { e ->
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        error = e.message ?: "Erro ao carregar",
+                        // se já tínhamos dados, assumimos modo offline
+                        isOffline = it.clientes.isNotEmpty()
+                    )
+                }
+            }
+            .onEach { res: Resource<List<Cliente>> ->
                 when (res) {
                     is Resource.Loading -> _state.update { it.copy(isLoading = true, error = null) }
                     is Resource.Success -> _state.update {
-                        it.copy(isLoading = false, clientes = res.data, error = null)
+                        it.copy(
+                            isLoading = false,
+                            clientes = res.data,
+                            error = null,
+                            isOffline = false
+                        )
                     }
                     is Resource.Error -> _state.update {
                         it.copy(
@@ -52,14 +71,21 @@ class HomeViewModel(
                     }
                 }
             }
-        }
+            .launchIn(viewModelScope)
     }
 
     fun onPullToRefresh() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
-            runCatching { clientesRepository.refreshClientes() }
-                .onFailure { e -> _state.update { s -> s.copy(error = e.message) } }
+            _state.update { it.copy(isLoading = true, error = null) }
+            try {
+                clientesRepository.refreshClientes()
+            } catch (e: Throwable) {
+                _state.update { s -> s.copy(error = e.message ?: "Falha no refresh") }
+            } finally {
+                // Se o fluxo não emitir imediatamente após o refresh,
+                // garantimos que o loading não fique preso.
+                _state.update { it.copy(isLoading = false) }
+            }
         }
     }
 }

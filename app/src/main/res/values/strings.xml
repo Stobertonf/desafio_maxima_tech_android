@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">desafio_maxima_tech_android</string>
+    <string name="app_name">Desafio Máxima Tech</string>
+    <string name="users">Usuários</string>
+    <string name="orders_history">Hist. Pedidos</string>
 </resources>

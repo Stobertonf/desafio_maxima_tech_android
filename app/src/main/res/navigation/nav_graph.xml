@@ -6,25 +6,17 @@
     app:startDestination="@id/usersFragment">
 
     <fragment
-        android:id="@+id/usersFragment"
-        android:name="com.example.desafio_maxima_tech_android.ui.users.UsersFragment"
-        android:label="Usuários"
-        tools:layout="@layout/fragment_users">
-        <action
-            android:id="@+id/action_users_to_customerDetail"
-            app:destination="@id/customerDetailFragment" />
-    </fragment>
-
-    <fragment
         android:id="@+id/homeFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.home.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home">
+
         <action
             android:id="@+id/action_home_to_customerDetail"
             app:destination="@id/customerDetailFragment" />
     </fragment>
 
+   
     <fragment
         android:id="@+id/customerDetailFragment"
         android:name="com.example.desafio_maxima_tech_android.ui.detail.CustomerDetailFragment"
@@ -38,4 +30,22 @@
             app:argType="string"
             android:defaultValue="" />
     </fragment>
+
+    <fragment
+        android:id="@+id/usersFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.users.UsersFragment"
+        android:label="@string/users"
+        tools:layout="@layout/fragment_users">
+
+        <action
+            android:id="@+id/action_users_to_customerDetail"
+            app:destination="@id/customerDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/ordersHistoryFragment"
+        android:name="com.example.desafio_maxima_tech_android.ui.orders.OrdersHistoryFragment"
+        android:label="@string/orders_history"
+        tools:layout="@layout/fragment_orders_history" />
+
 </navigation>

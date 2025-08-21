@@ -31,7 +31,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val adapter = CustomerAdapter { customer: Customer ->
             val idLong = customer.id.toLongOrNull()
             if (idLong != null) {
-                // ETAPA 4: envia também o customerName via Safe Args
                 val action = HomeFragmentDirections.actionHomeToCustomerDetail(
                     customerId = idLong,
                     customerName = customer.name
@@ -43,12 +42,16 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         binding.rvClientes.layoutManager = LinearLayoutManager(requireContext())
         binding.rvClientes.adapter = adapter
 
-        binding.swipe.setOnRefreshListener { vm.onPullToRefresh() }
+
+        val swipe = binding.root.findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.swipe)
+        swipe.setOnRefreshListener { vm.onPullToRefresh() }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 vm.state.collect { st ->
-                    binding.swipe.isRefreshing = st.isLoading
+                    // Corrige "Variable expected" (safe)
+                    swipe.let { it.isRefreshing = st.isLoading }
+
                     adapter.submitList(st.clientes.map { it.toCustomer() })
 
                     binding.root.findViewById<View>(R.id.offlineBanner)?.isVisible = st.isOffline
@@ -60,7 +63,9 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     override fun onDestroyView() {
-        _binding = null
-        super.onDestroyView()
-    }
+    binding.rvClientes.adapter = null
+    _binding = null
+    super.onDestroyView()
+}
+
 }

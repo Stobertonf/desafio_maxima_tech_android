@@ -3,7 +3,7 @@ package com.example.desafio_maxima_tech_android.data.repository
 import com.example.desafio_maxima_tech_android.data.local.dao.ClienteDao
 import com.example.desafio_maxima_tech_android.data.local.entity.ClienteEntity
 import com.example.desafio_maxima_tech_android.data.remote.api.ClientesApi
-import com.example.desafio_maxima_tech_android.data.util.networkBoundResource
+import com.example.desafio_maxima_tech_android.data.repository.networkBoundResource // <-- importa daqui
 import com.example.desafio_maxima_tech_android.domain.model.Cliente
 import com.example.desafio_maxima_tech_android.domain.repository.ClientesRepository
 import com.example.desafio_maxima_tech_android.domain.repository.Resource
@@ -18,33 +18,46 @@ class ClientesRepositoryImpl(
     override fun observeClientes(): Flow<Resource<List<Cliente>>> =
         networkBoundResource(
             query = {
-                clienteDao.observeAll()
-                    .map { list -> list.map { it.toDomain() } }
+                // Room -> Domain
+                clienteDao.observeAll().map { list -> list.map { it.toDomain() } }
             },
             fetch = {
-              
-                api.getClientesAndroid().map { it.toDomain() }
+                // Só DTO aqui
+                api.getClientesAndroid() // List<ClienteDto>
             },
-            saveFetchResult = { list ->
-                clienteDao.upsertAll(list.map { ClienteEntity.fromDomain(it) })
-            }
+            saveFetchResult = { dtos ->
+                // DTO -> Domain -> Entity (usa o que você já tem)
+                val entities: List<ClienteEntity> = dtos.map { dto ->
+                    ClienteEntity.fromDomain(dto.toDomain())
+                }
+                clienteDao.upsertAll(entities)
+            },
+            shouldFetch = { local: List<Cliente>? -> local.isNullOrEmpty() } // <-- nullable
         )
 
     override fun observeCliente(id: Long): Flow<Resource<Cliente?>> =
         networkBoundResource(
-            query = { clienteDao.observeById(id).map { it?.toDomain() } },
-            fetch = {
-               
-                val all = api.getClientesAndroid().map { it.toDomain() }
-                all.firstOrNull { it.id == id }
+            query = {
+                // Room -> Domain (pode ser null)
+                clienteDao.observeById(id).map { it?.toDomain() }
             },
-            saveFetchResult = { item ->
-                item?.let { clienteDao.upsert(ClienteEntity.fromDomain(it)) }
-            }
+            fetch = {
+                // Preferível: api.getCliente(id)
+                // Fallback: baixa a lista e filtra (overfetch)
+                api.getClientesAndroid().firstOrNull { dto -> dto.id == id }
+            },
+            saveFetchResult = { dtoOrNull ->
+                // Salva só se achou (DTO -> Domain -> Entity)
+                dtoOrNull?.let { dto ->
+                    clienteDao.upsert(ClienteEntity.fromDomain(dto.toDomain()))
+                }
+            },
+            shouldFetch = { local: Cliente? -> local == null } // já estava ok
         )
 
     override suspend fun refreshClientes() {
-        val remote = api.getClientesAndroid().map { it.toDomain() }
-        clienteDao.upsertAll(remote.map { ClienteEntity.fromDomain(it) })
+        val dtos = api.getClientesAndroid()
+        val entities = dtos.map { dto -> ClienteEntity.fromDomain(dto.toDomain()) }
+        clienteDao.upsertAll(entities)
     }
 }
